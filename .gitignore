@@ -1,0 +1,8 @@
+firmware/stock/extracted/
+firmware/patched/
+**/__pycache__/
+*.pyc
+.DS_Store
+*.JPG
+*.MRW
+Pasted image*.png
