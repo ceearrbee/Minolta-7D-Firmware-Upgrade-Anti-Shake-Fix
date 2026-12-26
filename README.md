@@ -4,16 +4,18 @@ Hi! I recently picked up a Japanese 7D and the anti-shake was not functional so 
 
 Custom firmware patcher and reverse-engineering toolkit for the **Konica Minolta Dynax 7D / Maxxum 7D / α-7 DIGITAL** based on official stock firmware **v1.10** (`7DV110.EXE`).
 
-The official publicly released stock updater archive `firmware/stock/7DV110.EXE` (564,736 bytes, SHA-256 `240d382c5ed16bbffbbf1329f9fe35fb70ac636c85943740e0ae882947003861`) is included. Patched `km023.app` / `km023.brd` images are generated locally and stay gitignored.
+The official publicly released stock updater archive `firmware/stock/7DV110.EXE` (564,736 bytes, SHA-256 `240d382c5ed16bbffbbf1329f9fe35fb70ac636c85943740e0ae882947003861`) is included, along with pre-built universal multi-region v1.20 release images under `firmware/patched/7d-mod/` and `firmware/patched/7d-mod-no-as/`. Historical development/diagnostic builds under `firmware/patched/` remain gitignored.
 
 ## Release Variants
 
-Both release builds share the exact same v1.20 image quality, LCD dimming, and live dual-theme UI improvements. The only difference is whether the Anti-Shake (SteadyShot) subsystem is kept enabled or disabled:
+Both release builds share the exact same v1.20 image quality, LCD dimming, and live dual-theme UI improvements. The only difference is whether the Anti-Shake (SteadyShot) subsystem is kept enabled or disabled. Each build is **universal across all camera regions** (`j`, `u`, `e`, and `c`).
 
-| Target | Version | Anti-Shake (AS) | Recommended For |
-| --- | --- | --- | --- |
-| `7d-mod` | `v1.20` | **Enabled** (stock `Br` driver untouched) | Healthy 7D bodies with working Anti-Shake |
-| `7d-mod-no-as` | `v1.20` | **Disabled** (AS bypassed + UI indicators hidden) | Bodies with faulty Anti-Shake hardware (e.g., `0xAB70` error / shutter lockup) |
+| Target | Directory | Anti-Shake (AS) | `km023.app` SHA-256 | Recommended For |
+| --- | --- | --- | --- | --- |
+| `7d-mod` | [`firmware/patched/7d-mod/`](firmware/patched/7d-mod/) | **Enabled** (stock `Br` driver untouched) | `1bcc065d783eb820f8e64418ce61d3bb97f61efe9360f40ebe81743255a8c4a4` | Healthy 7D bodies with working Anti-Shake |
+| `7d-mod-no-as` | [`firmware/patched/7d-mod-no-as/`](firmware/patched/7d-mod-no-as/) | **Disabled** (AS bypassed + UI indicators hidden) | `4c2154feb25b5a95671812a7c3a70930db129c8750a1f675101e88b1cefb1f85` | Bodies with faulty Anti-Shake hardware (e.g., `0xAB70` error / shutter lockup) |
+
+Both directories include the matching stock `km023.brd` (SHA-256 `d1e8f23ac13782c9be4de9c6f81a0dbed332c35f64a64aa82c4cf2ba33ef13c7`).
 
 ## Multi-Region Compatibility
 
@@ -92,7 +94,7 @@ python3 -m pip install -r requirements.txt
 > **Warning:** Flashing modified firmware carries a risk of bricking your camera if power is lost during the write. Use a fully charged genuine NP-400 battery or a reliable AC adapter. Never turn off the camera or eject the card while updating.
 
 1. Format a CompactFlash card inside the camera (FAT16/FAT32, 2 GB or smaller recommended).
-2. Copy **both** `km023.app` and `km023.brd` from either `firmware/patched/7d-mod/` or `firmware/patched/7d-mod-no-as/` to the root directory of the CF card (not inside `DCIM`).
+2. Copy **both** `km023.app` and `km023.brd` from the pre-built [`firmware/patched/7d-mod/`](firmware/patched/7d-mod/) or [`firmware/patched/7d-mod-no-as/`](firmware/patched/7d-mod-no-as/) directory (no Python setup required unless you want to rebuild from source) to the root directory of the CF card (not inside `DCIM`).
 3. With the camera powered off, insert the CF card.
 4. Turn the camera on while holding the playback/display button (`>`), select **Yes** on the update prompt, and wait until the update completes.
 5. Power off, remove the CF card, delete `km023.app` and `km023.brd` (or reformat the card), and power back on.

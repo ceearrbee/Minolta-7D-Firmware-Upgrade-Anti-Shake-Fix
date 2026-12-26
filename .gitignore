@@ -1,5 +1,7 @@
 firmware/stock/extracted/
-firmware/patched/
+firmware/patched/*
+!firmware/patched/7d-mod/
+!firmware/patched/7d-mod-no-as/
 **/__pycache__/
 *.pyc
 .DS_Store
